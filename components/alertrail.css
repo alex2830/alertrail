@@ -1,3 +1,4 @@
+.alertrail,.alertrail *,.alertrail *::before,.alertrail *::after{box-sizing:border-box}
 /* AlertRail — the alerts panel that escalates before the problem does.
    Severity is a system, not a color: critical interrupts, warning queues,
    info informs. Every alert carries an owner-action, not just a message. */
