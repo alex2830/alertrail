@@ -33,7 +33,7 @@
 .ar-alert__text{font-size:.87rem;margin:0 0 6px}
 .ar-alert__meta{font-size:.76rem;color:var(--ar-muted)}
 .ar-alert__actions{display:flex;gap:8px;margin-top:9px}
-.ar-btn{font:inherit;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:7px;border:1px solid var(--ar-line);background:#fff;color:var(--ar-text);cursor:pointer}
+.ar-btn{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font:inherit;font-size:.72rem;font-weight:600;padding:6px 1px;border-radius:7px;border:1px solid var(--ar-line);background:#fff;color:var(--ar-text);cursor:pointer}
 .ar-btn:hover{border-color:var(--ar-acc);color:var(--ar-acc)}
 .ar-btn.escalate{color:var(--ar-crit)}
 .ar-btn.escalate:hover{border-color:var(--ar-crit)}
