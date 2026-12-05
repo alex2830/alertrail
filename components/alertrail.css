@@ -10,7 +10,7 @@
   --ar-sh:0 1px 2px rgba(11,34,57,.06),0 4px 14px rgba(11,34,57,.07);
 }
 .alertrail{font-family:var(--ar-font);background:var(--ar-surface);border:1px solid var(--ar-line);
-  border-radius:var(--ar-r);box-shadow:var(--ar-sh);width:380px;max-width:100%;display:flex;flex-direction:column;overflow:hidden}
+  border-radius:var(--ar-r);box-shadow:var(--ar-sh);width:100%;max-width:380px;display:flex;flex-direction:column;overflow:hidden}
 .alertrail__head{padding:15px 18px;border-bottom:1px solid var(--ar-line);display:flex;align-items:center;gap:10px}
 .alertrail__head h3{margin:0;color:var(--ar-ink);font-size:1rem}
 .alertrail__count{margin-left:auto;font-size:.8rem;color:var(--ar-muted)}
