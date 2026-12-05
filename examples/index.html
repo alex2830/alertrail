@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlertRail — Operations Alerts Panel · Live Demo</title>
+<meta name="description" content="Live demo of AlertRail: a severity-based alerts panel with acknowledge, escalate and dismiss actions and truthful counts. Sample data drawn from two products' alert patterns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../components/alertrail.css">
+<style>
+body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:#f2f5f8;color:#3c4754}
+.wrap{max-width:1060px;margin:0 auto;padding:30px 20px 60px}
+h1{color:#17242f;font-size:1.5rem;margin:0 0 4px}
+.sub{color:#75808d;margin:0 0 22px;max-width:760px}
+.sample{display:inline-block;background:#fdf3e0;color:#b7791f;font-size:.75rem;font-weight:600;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:middle}
+.stage{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+.context{background:#fff;border:1px solid #dde3e9;border-radius:12px;padding:20px 22px;box-shadow:0 1px 2px rgba(11,34,57,.06),0 4px 14px rgba(11,34,57,.07)}
+.context h2{color:#17242f;font-size:1.05rem;margin:0 0 8px}
+.context p{margin:0 0 10px;font-size:.94rem}
+.context ul{margin:0;padding-left:18px;font-size:.94rem}
+footer{color:#75808d;font-size:.85rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AlertRail — Operations Alerts <span class="sample">Sample data — pattern drawn from two products</span></h1>
+  <p class="sub">The same severity language ran the supervisor dashboard of the All American Diner app and the alerts of an enterprise merchandising platform: critical interrupts, warning queues, info informs. Try the actions — acknowledge mutes an alert, escalate raises it a level, and the counts never lie.</p>
+
+  <div class="stage">
+    <div class="context">
+      <h2>Why a rail, not a page</h2>
+      <p>Alerts fail when they live somewhere else. A supervisor mid-shift, or a planner mid-cycle, will not go hunting for a notifications page — so the alerts sit beside the work, ordered by severity, each one carrying the action it needs:</p>
+      <ul>
+        <li><b>Acknowledge</b> — "I own this now." The alert mutes but stays visible; ownership is public.</li>
+        <li><b>Escalate</b> — severity rises one level and the alert re-sorts to its new place. Escalation is a state change, not an email.</li>
+        <li><b>Dismiss</b> — for the alert that was never a problem. It leaves the rail and the counts.</li>
+      </ul>
+      <p style="margin-top:12px">The header count separates <b>critical</b> from merely open — the two numbers a supervisor actually runs on.</p>
+    </div>
+
+    <div class="alertrail" id="rail">
+      <div class="alertrail__head"><h3>Alerts</h3><span class="alertrail__count" data-count></span></div>
+      <div class="alertrail__tabs">
+        <button class="ar-tab" data-filter="all">All <span class="n"></span></button>
+        <button class="ar-tab" data-filter="critical">Critical <span class="n"></span></button>
+        <button class="ar-tab" data-filter="warning">Warning <span class="n"></span></button>
+        <button class="ar-tab" data-filter="info">Info <span class="n"></span></button>
+      </div>
+      <div class="alertrail__list" data-list></div>
+    </div>
+  </div>
+
+  <footer>AlertRail — a severity-based alerts panel by Alex Burdier. The pattern ran in two products (a restaurant supervisor dashboard and an enterprise merchandising platform); all data on this page is sample data.</footer>
+</div>
+<script src="../components/alertrail.js"></script>
+<script>
+AlertRail.AlertRail(document.getElementById('rail'), [
+  {severity:'critical', title:'Employee 25 minutes late', text:'Tom H. (Kitchen) has not clocked in for the 11:00 AM shift. Station uncovered.', source:'Supervisor dashboard', time:'11:25 AM'},
+  {severity:'critical', title:'Division budget at 96% with 3 weeks left', text:'Seasonal & Outdoor has used $950K of $1.0M planned hours for the cycle.', source:'Prioritization Insights', time:'10:02 AM'},
+  {severity:'warning', title:'Shift swap awaiting approval', text:'Maria G. requested to swap Saturday with James R. (Counter).', source:'Supervisor dashboard', time:'9:41 AM'},
+  {severity:'warning', title:'Vendor funding agreement expiring', text:'The Acme Home Goods agreement ends in 14 days with no renewal in draft.', source:'Vendor Funding', time:'9:15 AM'},
+  {severity:'info', title:'New service guideline published', text:'MPOG update for the Lighting reset is available for review.', source:'Communications', time:'8:30 AM'},
+  {severity:'info', title:'Pilot stores reported on time', text:'All 12 pilot stores submitted Friday effort actuals.', source:'Effort Estimation', time:'8:05 AM'},
+]);
+</script>
+</body>
+</html>

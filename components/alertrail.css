@@ -1,0 +1,41 @@
+/* AlertRail — the alerts panel that escalates before the problem does.
+   Severity is a system, not a color: critical interrupts, warning queues,
+   info informs. Every alert carries an owner-action, not just a message. */
+:root{
+  --ar-ink:#17242f; --ar-text:#3c4754; --ar-muted:#75808d; --ar-line:#dde3e9;
+  --ar-soft:#f2f5f8; --ar-surface:#fff; --ar-acc:#1d6fb8;
+  --ar-crit:#c0392b; --ar-warn:#b7791f; --ar-info:#1d6fb8; --ar-good:#1e9e62;
+  --ar-font:"Roboto",system-ui,sans-serif; --ar-r:12px;
+  --ar-sh:0 1px 2px rgba(11,34,57,.06),0 4px 14px rgba(11,34,57,.07);
+}
+.alertrail{font-family:var(--ar-font);background:var(--ar-surface);border:1px solid var(--ar-line);
+  border-radius:var(--ar-r);box-shadow:var(--ar-sh);width:380px;max-width:100%;display:flex;flex-direction:column;overflow:hidden}
+.alertrail__head{padding:15px 18px;border-bottom:1px solid var(--ar-line);display:flex;align-items:center;gap:10px}
+.alertrail__head h3{margin:0;color:var(--ar-ink);font-size:1rem}
+.alertrail__count{margin-left:auto;font-size:.8rem;color:var(--ar-muted)}
+.alertrail__count b{color:var(--ar-crit)}
+.alertrail__tabs{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--ar-line);background:var(--ar-soft)}
+.ar-tab{font:inherit;font-size:.8rem;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--ar-line);background:#fff;color:var(--ar-text);cursor:pointer}
+.ar-tab.on{background:var(--ar-ink);color:#fff;border-color:var(--ar-ink)}
+.ar-tab .n{opacity:.65;font-weight:400}
+.alertrail__list{overflow-y:auto;max-height:560px}
+.ar-alert{padding:14px 18px;border-bottom:1px solid var(--ar-line);border-left:4px solid var(--ar-info);display:flex;gap:11px}
+.ar-alert.critical{border-left-color:var(--ar-crit);background:#fdf6f5}
+.ar-alert.warning{border-left-color:var(--ar-warn)}
+.ar-alert.info{border-left-color:var(--ar-info)}
+.ar-alert.acked{opacity:.55}
+.ar-alert__icon{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:#fff;background:var(--ar-info)}
+.ar-alert.critical .ar-alert__icon{background:var(--ar-crit)}
+.ar-alert.warning .ar-alert__icon{background:var(--ar-warn)}
+.ar-alert__body{flex:1;min-width:0}
+.ar-alert__title{color:var(--ar-ink);font-weight:600;font-size:.93rem;margin:0 0 2px}
+.ar-alert__text{font-size:.87rem;margin:0 0 6px}
+.ar-alert__meta{font-size:.76rem;color:var(--ar-muted)}
+.ar-alert__actions{display:flex;gap:8px;margin-top:9px}
+.ar-btn{font:inherit;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:7px;border:1px solid var(--ar-line);background:#fff;color:var(--ar-text);cursor:pointer}
+.ar-btn:hover{border-color:var(--ar-acc);color:var(--ar-acc)}
+.ar-btn.escalate{color:var(--ar-crit)}
+.ar-btn.escalate:hover{border-color:var(--ar-crit)}
+.ar-sev{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ar-sev.critical{color:var(--ar-crit)} .ar-sev.warning{color:var(--ar-warn)} .ar-sev.info{color:var(--ar-info)}
+.alertrail__empty{padding:34px 18px;text-align:center;color:var(--ar-muted);font-size:.9rem}
